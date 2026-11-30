@@ -182,7 +182,7 @@ footer.end{max-width:74rem;margin:2rem auto 0;padding:1.5rem clamp(1.1rem,4vw,3r
 
 <section class="sec" id="bitacora" aria-labelledby="bit-title">
   <h2 id="bit-title">1. Bitácora viva: registro real para tu informe</h2>
-  <p>Acá queda documentado todo lo relevado, decidido y verificado en tu entorno real hasta hoy (<strong>Fases 0 y 1 completas</strong>), listo para volcar al informe final.</p>
+  <p>Estado guardado al cierre de sesión (30/11/2026): <strong>Fases 0, 1, 2 y 3A–3C completas</strong>. Próximo paso al retomar: <strong>Fase 3D</strong> (configurar las 5 interfaces dentro de la WebGUI de pfSense).</p>
 
   <div class="prog-box">
     <div class="prog-top">
@@ -194,32 +194,28 @@ footer.end{max-width:74rem;margin:2rem auto 0;padding:1.5rem clamp(1.1rem,4vw,3r
 
   <div class="bgrid">
     <div class="bcard ok">
-      <h3>Red de tu casa (Linksys WRT120N)</h3>
+      <h3>Red de casa + Host KVM (Fases 0–1 OK)</h3>
       <ul>
-        <li>Gateway / salida Internet: <code>192.168.1.1/24</code> (Fibertel/Personal).</li>
-        <li>Pool DHCP del router: <code>192.168.1.100</code> a <code>.149</code> → rango <code>.150–.254</code> libre para estáticas.</li>
-        <li><strong>DHCP Reservation guardada:</strong> <code>lisandro-ThinkPad-L</code> fija en <code>192.168.1.111</code> (MAC <code>F4:A8:0D:9C:A0:A8</code>).</li>
-        <li>WAN asignada para pfSense: <code>192.168.1.162/24</code> (mismo sufijo <code>fc=62</code> de tu puesto en la facu).</li>
-        <li>Extra disponible: <em>Advanced Routing → Static Routing</em> para probar salida real de <code>SERVIDORES B</code>.</li>
+        <li>Linksys WRT120N: GW <code>192.168.1.1/24</code>, DHCP <code>.100–.149</code>, <strong>DHCP Reservation</strong> para ThinkPad en <code>192.168.1.111</code> (<code>F4:A8:0D:9C:A0:A8</code>).</li>
+        <li><strong>5 bridges validados tras reinicio:</strong> <code>br-wan</code> UP en <code>.111</code> (MAC clonada de <code>enp3s0f0</code>), <code>"Wired connection 1"</code> con <code>autoconnect=no</code>, Wi-Fi <code>disabled</code> y 4 bridges internos en L2 puro sin IP.</li>
+        <li>Acceso remoto completo desde tu PC Windows: SSH (<code>id_ed25519</code> + <code>ssh-agent</code>), consola gráfica con <strong>VirtViewer</strong> (túnel <code>:5900</code>) y WebGUI (túnel <code>:8443</code>).</li>
       </ul>
     </div>
 
     <div class="bcard ok">
-      <h3>Host KVM y 5 Bridges (Fase 1 lista)</h3>
+      <h3>Plantilla Debian 13 y 5 Clones (Fase 2 OK)</h3>
       <ul>
-        <li>CPU <code>AMD Ryzen 7 PRO 7730U</code> con <code>AMD-V</code> PASS; <code>lisandro</code> en <code>kvm,libvirt</code> y <code>virsh uri = qemu:///system</code>.</li>
-        <li><strong>5 bridges activos y verificados:</strong> <code>br-wan</code> UP con <code>192.168.1.111/24</code> y MAC clonada de <code>enp3s0f0</code> (en <code>forwarding</code>); <code>br-users</code>, <code>br-admin</code>, <code>br-portfw</code> y <code>br-ruteada</code> en L2 puro sin IP.</li>
-        <li>Wi-Fi <code>disabled</code> y <code>"Wired connection 1"</code> con <code>autoconnect=no</code> para evitar conflictos al reiniciar.</li>
-        <li>Espacio libre en NVMe: <strong>44 GB libres</strong> (45% usado) tras limpieza segura y borrado de <code>.iso.gz</code>.</li>
+        <li><code>debian-base</code> instalada desatendida con <code>~/tp-infra/preseed.cfg</code> vía <code>--initrd-inject</code> (por <code>ufw</code> activo) + <code>--machine q35 --osinfo debian13</code> (CD-ROM SATA), saneada (<code>machine-id</code> + <code>ssh_host_*</code>).</li>
+        <li>5 clones en sus bridges exactos (0 en <code>virbr0</code>): <code>vm-user</code> (<code>52:54:00:fa:6d:0f</code>), <code>vm-admin</code> (<code>52:54:00:9d:04:ae</code>, <strong>2 GB RAM</strong>), <code>vm-portfw</code> (<code>52:54:00:c0:ff:f1</code>), <code>vm-ruteada</code> (<code>52:54:00:48:0e:f7</code>), <code>vm-wan</code> (<code>52:54:00:ca:6c:51</code>).</li>
       </ul>
     </div>
 
     <div class="bcard ok">
-      <h3>ISOs, Preseed sin HTTP y Backups</h3>
+      <h3>pfSense CE 2.7.2 instalado (Fase 3A–3C OK)</h3>
       <ul>
-        <li>ISOs oficiales listas en <code>/var/lib/libvirt/images/</code> (permisos <code>664</code>): <code>debian-13.8.0-amd64-netinst.iso</code> (SHA-256 OK) y <code>pfSense-CE-2.7.2-RELEASE-amd64.iso</code>.</li>
-        <li><strong>Decisión técnica (informe):</strong> al tener <code>ufw</code> activo en Ubuntu, se automatiza la plantilla Debian 13 con <code>~/tp-infra/preseed.cfg</code> inyectado vía <code>--initrd-inject</code> (sin levantar servidor HTTP ni abrir puertos en el host).</li>
-        <li>SSH sin contraseña (<code>id_ed25519</code> + <code>ssh-agent</code>) y PC de escritorio con &gt;1,8 TB libres en <code>D:\</code>/<code>Z:\</code> para backups vía <code>scp</code>.</li>
+        <li>Instalado con <strong>Auto (UFS) GPT</strong> en <code>pfsense.qcow2</code> (8 GB), ISO expulsada, orden de boot en <code>hd</code>.</li>
+        <li><strong>5 NICs mapeadas y verificadas por MAC:</strong> <code>vtnet0</code> (<code>...ff:79:e2</code> → <code>br-wan</code>), <code>vtnet1</code> (<code>...21:37:6e</code> → <code>br-users</code>), <code>vtnet2</code> (<code>...1b:c1:82</code> → <code>br-admin</code>), <code>vtnet3</code> (<code>...91:d0:d6</code> → <code>br-portfw</code>), <code>vtnet4</code> (<code>...f4:67:44</code> → <code>br-ruteada</code>).</li>
+        <li><code>LAN = 192.168.10.1/24</code>, Setup Wizard completado en WebGUI con <em>Block RFC1918 Private Networks</em> <strong>destildado</strong>.</li>
       </ul>
     </div>
   </div>
@@ -299,7 +295,7 @@ ip -br a &amp;&amp; bridge link</pre>
   </div>
 
   <div class="phase">
-    <div class="phase-head"><h3>Fase 2 · Plantilla Debian 13 con Preseed (--initrd-inject) + clonado de 5 VMs</h3><span class="chip p1">Próximo paso en vivo</span></div>
+    <div class="phase-head"><h3>Fase 2 · Plantilla Debian 13 con Preseed (--initrd-inject) + clonado de 5 VMs</h3><span class="chip p4">Completada</span></div>
     <p class="note"><strong>Para el informe:</strong> como <code>ufw</code> está <code>active</code> en Ubuntu, inyectamos <code>~/tp-infra/preseed.cfg</code> directamente en el <code>initrd</code> (<code>--initrd-inject</code> + <code>file=/preseed.cfg</code>) en lugar de abrir un servidor HTTP en el host. Se usa <code>default</code> (<code>virbr0</code>) <em>solo</em> para bajar paquetes al crear la plantilla y luego se desconecta de todas las VMs finales (cumpliendo la Sección 5 del TP). Pasamos <code>--connect qemu:///system</code> (evita caer en <code>session</code>) y <code>--machine q35 --osinfo debian13</code> (evita CD-ROM IDE heredado que Debian 13 no monta). (<a href="05-labo-taller-completo.html#paso-03-qcow2-snapshots-clonado-xml">Pasos 3 y 4</a>)</p>
     <pre class="cmd"># 2A. Verificar preseed.cfg ya creado en ~/tp-infra/preseed.cfg y lanzar instalación desatendida:
 cat ~/tp-infra/preseed.cfg | head -n 20
@@ -350,8 +346,16 @@ done
   </div>
 
   <div class="phase">
-    <div class="phase-head"><h3>Fase 3 · Desplegar pfSense con 5 NICs y bootstrap WebGUI</h3><span class="chip p3">Frontera L3</span></div>
-    <p class="note">Enchufá las 5 interfaces VirtIO en orden exacto (<code>br-wan</code>, <code>br-users</code>, <code>br-admin</code>, <code>br-portfw</code>, <code>br-ruteada</code>) y validá cada <code>vtnetX</code> comparando su dirección MAC con <code>virsh -c qemu:///system domiflist pfsense</code>. Usamos BIOS tradicional (no UEFI) para pfSense CE 2.7.2 porque su instalador FreeBSD arranca limpio con <code>--cdrom</code>. (<a href="05-labo-taller-completo.html#paso-07-desplegar-pfsense-y-vms-zona">Pasos 7 y 8</a>)</p>
+    <div class="phase-head"><h3>Fase 3 · Desplegar pfSense con 5 NICs y bootstrap WebGUI</h3><span class="chip p1">Retomar en 3D</span></div>
+    <p class="note"><strong>3A, 3B y 3C ya están hechas</strong> (pfSense instalado con Auto UFS GPT, ISO expulsada, 5 NICs asignadas y Setup Wizard completado con <em>Block RFC1918</em> destildado). Si mañana apagaste/reiniciaste la ThinkPad, corré el bloque de reinicio rápido de abajo y seguí directo desde <strong>3D</strong>. (<a href="05-labo-taller-completo.html#paso-07-desplegar-pfsense-y-vms-zona">Pasos 7 y 8</a>)</p>
+    <pre class="cmd"># RETOMAR MAÑANA (solo si apagaste/reiniciaste la ThinkPad):
+# 1. En SSH de la ThinkPad: prender pfSense y reinyectar IP temporal en br-users:
+virsh -c qemu:///system start pfsense
+sudo nmcli device modify br-users ipv4.method manual ipv4.addresses 192.168.10.2/24
+ping -c 2 192.168.10.1
+# 2. En PowerShell de Windows: abrir túnel a la WebGUI y entrar a https://127.0.0.1:8443
+#    ssh -N -L 8443:192.168.10.1:443 lisandro@192.168.1.111
+#    (Si querés también la consola gráfica SPICE: ssh -N -L 5900:127.0.0.1:5900 lisandro@192.168.1.111)</pre>
     <pre class="cmd"># 3A. Crear la VM pfSense con las 5 NICs VirtIO en orden exacto:
 virt-install   --connect qemu:///system   --name pfsense   --memory 1536   --vcpus 2   --cpu host-model   --disk path=/var/lib/libvirt/images/pfsense.qcow2,size=8,format=qcow2,bus=virtio   --cdrom /var/lib/libvirt/images/pfSense-CE-2.7.2-RELEASE-amd64.iso   --osinfo freebsd14.0   --network bridge=br-wan,model=virtio   --network bridge=br-users,model=virtio   --network bridge=br-admin,model=virtio   --network bridge=br-portfw,model=virtio   --network bridge=br-ruteada,model=virtio   --graphics spice   --noautoconsole
 
@@ -619,7 +623,9 @@ scp -r lisandro@192.168.1.111:~/tp-infra/backup D:\TP-Infra-Backup\
     var bar=document.getElementById('tp-prog-fill'), txt=document.getElementById('tp-prog-txt'), resetBtn=document.getElementById('tp-reset-btn');
     var DEFAULTS={
       'f0-net':true,'f0-ssh':true,'f0-kvm':true,'f0-space':true,
-      'f1-isos':true,'f1-br':true
+      'f1-isos':true,'f1-br':true,
+      'f2-tmpl':true,'f2-clones':true,'f2-bridges':true,
+      'f3-pfs':true
     };
     function load(){
       try{
@@ -651,7 +657,7 @@ scp -r lisandro@192.168.1.111:~/tp-infra/backup D:\TP-Infra-Backup\
     });
     if(resetBtn){
       resetBtn.addEventListener('click',function(){
-        if(!confirm('¿Querés volver el checklist del TP al estado verificado (Fases 0 y 1 completas)?')) return;
+        if(!confirm('¿Querés volver el checklist del TP al estado verificado (Fases 0, 1, 2 y 3A–3C completas)?')) return;
         st=Object.assign({},DEFAULTS);
         save(); paint();
       });
