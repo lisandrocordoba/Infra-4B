@@ -164,10 +164,10 @@ footer.end{max-width:74rem;margin:2rem auto 0;padding:1.5rem clamp(1.1rem,4vw,3r
   <div class="eyebrow">Guía 6 · Tablero de seguimiento en vivo · Basado en TpIntegrador.pdf</div>
   <h1>Tu TP Integrador sobre ThinkPad + red de casa</h1>
   <p class="lede">Esta página documenta la infraestructura real que estás construyendo en tu casa, visualiza las <strong>5 zonas + 6 VMs</strong> requeridas por el TP y te deja llevar el progreso paso a paso sin repetir teoría de cero (cada componente enlaza directo al <a href="05-labo-taller-completo.html#glosario-piezas">Glosario</a> y a las <a href="index.html">Guías 0–5</a>).</p>
-  <p class="meta">Entorno real relevado el 25/11/2026: ThinkPad L15 Gen 4 (Ryzen 7 PRO 7730U · 16 GB RAM · Ubuntu KVM · 40 GB libres) conectada por cable a repetidor transparente del Linksys WRT120N (192.168.1.1).</p>
+  <p class="meta">Entorno real actualizado al 30/11/2026: ThinkPad L15 Gen 4 (Ryzen 7 PRO 7730U · 16 GB RAM · Ubuntu 24.04 KVM · 44 GB libres · 5 bridges L2 activos) conectada por cable a repetidor transparente del Linksys WRT120N (192.168.1.1).</p>
 
   <figure class="viz" style="margin-top:1.2rem;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem">
-    <div class="signature" style="margin:0"><div class="scroll"><div style="min-width:540px"><svg viewBox="0 0 860 395" role="img" aria-label="Topología objetivo del TP Integrador en tu ThinkPad conectada al Linksys WRT120N: 5 bridges Linux, pfSense con 5 NICs y 5 VMs Linux"><defs><marker id="tphero_ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--ink)"/></marker><marker id="tphero_p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p1)"/></marker><marker id="tphero_p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p2)"/></marker><marker id="tphero_p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p3)"/></marker><marker id="tphero_p4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p4)"/></marker><marker id="tphero_mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker><marker id="tphero_good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--good)"/></marker><marker id="tphero_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--bad)"/></marker></defs><rect x="16" y="22" width="166" height="120" rx="10" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.5"/><text x="99.0" y="44.0" class="h sig-main" text-anchor="middle" style="fill:var(--p1)">Linksys WRT120N</text><text x="99.0" y="64.0" class="s sig-sub" text-anchor="middle"><tspan x="99.0" dy="0">GW casa: 192.168.1.1</tspan><tspan x="99.0" dy="16">DHCP: .100 – .149</tspan><tspan x="99.0" dy="16">Repetidor cableado (L2)</tspan><tspan x="99.0" dy="16">Static Routing (bonus)</tspan></text><rect x="216" y="22" width="222" height="354" rx="12" style="fill:var(--surface);stroke:var(--rule)" stroke-width="1.4"/><text x="327.0" y="43.0" class="h" text-anchor="middle">ThinkPad L15 Gen 4 (KVM)</text><rect x="472" y="22" width="190" height="354" rx="12" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.7"/><text x="567.0" y="43.0" class="h" text-anchor="middle">pfSense (L3 · 5 NICs)</text><rect x="228" y="56" width="198" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.5"/><text x="327.0" y="74.0" class="l sig-main" text-anchor="middle" style="fill:var(--p1)">br-wan (IP host .111)</text><text x="327.0" y="90.0" class="s sig-sub" text-anchor="middle">Switch L2 externo</text><rect x="252" y="108" width="150" height="26" rx="6" style="fill:var(--bg);stroke:var(--rule)" stroke-width="1.2"/><text x="327.0" y="125.0" class="s sig-sub" text-anchor="middle">enp3s0f0 · uplink cable</text><line x1="327.0" y1="107.0" x2="327.0" y2="99.0" style="stroke:var(--p1)" stroke-width="1.5" marker-end="url(#tphero_p1)"/><line x1="183.8" y1="84.9" x2="250.2" y2="120.1" style="stroke:var(--p1)" stroke-width="1.6" marker-end="url(#tphero_p1)"/><rect x="484" y="56" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p1)" stroke-width="1.4"/><text x="567.0" y="74.0" class="l sig-main" text-anchor="middle">vtnet0 · WAN</text><text x="567.0" y="90.0" class="s sig-sub" text-anchor="middle">192.168.1.162 · GW .1</text><line x1="428.0" y1="77.0" x2="482.0" y2="77.0" style="stroke:var(--p1)" stroke-width="1.8" class="sig-flow" marker-end="url(#tphero_p1)"/><rect x="690" y="56" width="154" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.4"/><text x="767.0" y="74.0" class="l sig-main" text-anchor="middle">vm-wan (prueba ext.)</text><text x="767.0" y="90.0" class="s sig-sub" text-anchor="middle">DHCP .100–.149 (br-wan)</text><line x1="428.0" y1="63.0" x2="688.0" y2="63.0" style="stroke:var(--p1)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#tphero_p1)"/><rect x="228" y="146" width="198" height="42" rx="8" style="fill:var(--p4s);stroke:var(--p4)" stroke-width="1.4"/><text x="327.0" y="164.0" class="l sig-main" text-anchor="middle" style="fill:var(--p4)">br-users</text><text x="327.0" y="180.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="146" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p4)" stroke-width="1.4"/><text x="567.0" y="164.0" class="l sig-main" text-anchor="middle">vtnet1 · USUARIOS</text><text x="567.0" y="180.0" class="s sig-sub" text-anchor="middle">192.168.10.1 · Kea</text><rect x="690" y="146" width="154" height="42" rx="8" style="fill:var(--p4s);stroke:var(--p4)" stroke-width="1.4"/><text x="767.0" y="164.0" class="l sig-main" text-anchor="middle">vm-user</text><text x="767.0" y="180.0" class="s sig-sub" text-anchor="middle">DHCP .100–.200</text><line x1="428.0" y1="167.0" x2="482.0" y2="167.0" style="stroke:var(--p4)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p4)"/><line x1="652.0" y1="167.0" x2="688.0" y2="167.0" style="stroke:var(--p4)" stroke-width="1.6" marker-end="url(#tphero_p4)"/><rect x="228" y="206" width="198" height="42" rx="8" style="fill:var(--p3s);stroke:var(--p3)" stroke-width="1.4"/><text x="327.0" y="224.0" class="l sig-main" text-anchor="middle" style="fill:var(--p3)">br-admin</text><text x="327.0" y="240.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="206" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p3)" stroke-width="1.4"/><text x="567.0" y="224.0" class="l sig-main" text-anchor="middle">vtnet2 · ADMIN</text><text x="567.0" y="240.0" class="s sig-sub" text-anchor="middle">192.168.30.1 · GUI/SSH</text><rect x="690" y="206" width="154" height="42" rx="8" style="fill:var(--p3s);stroke:var(--p3)" stroke-width="1.4"/><text x="767.0" y="224.0" class="l sig-main" text-anchor="middle">vm-admin</text><text x="767.0" y="240.0" class="s sig-sub" text-anchor="middle">Fija 192.168.30.10</text><line x1="428.0" y1="227.0" x2="482.0" y2="227.0" style="stroke:var(--p3)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p3)"/><line x1="652.0" y1="227.0" x2="688.0" y2="227.0" style="stroke:var(--p3)" stroke-width="1.6" marker-end="url(#tphero_p3)"/><rect x="228" y="266" width="198" height="42" rx="8" style="fill:var(--p2s);stroke:var(--p2)" stroke-width="1.4"/><text x="327.0" y="284.0" class="l sig-main" text-anchor="middle" style="fill:var(--p2)">br-portfw</text><text x="327.0" y="300.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="266" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p2)" stroke-width="1.4"/><text x="567.0" y="284.0" class="l sig-main" text-anchor="middle">vtnet3 · SERV A</text><text x="567.0" y="300.0" class="s sig-sub" text-anchor="middle">192.168.20.1 · DNAT</text><rect x="690" y="266" width="154" height="42" rx="8" style="fill:var(--p2s);stroke:var(--p2)" stroke-width="1.4"/><text x="767.0" y="284.0" class="l sig-main" text-anchor="middle">vm-portfw</text><text x="767.0" y="300.0" class="s sig-sub" text-anchor="middle">192.168.20.10:8000</text><line x1="428.0" y1="287.0" x2="482.0" y2="287.0" style="stroke:var(--p2)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p2)"/><line x1="652.0" y1="287.0" x2="688.0" y2="287.0" style="stroke:var(--p2)" stroke-width="1.6" marker-end="url(#tphero_p2)"/><rect x="228" y="326" width="198" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.4"/><text x="327.0" y="344.0" class="l sig-main" text-anchor="middle" style="fill:var(--p1)">br-ruteada</text><text x="327.0" y="360.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="326" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p1)" stroke-width="1.4"/><text x="567.0" y="344.0" class="l sig-main" text-anchor="middle">vtnet4 · SERV B</text><text x="567.0" y="360.0" class="s sig-sub" text-anchor="middle">44.0.62.1 · Sin NAT</text><rect x="690" y="326" width="154" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.4"/><text x="767.0" y="344.0" class="l sig-main" text-anchor="middle">vm-ruteada</text><text x="767.0" y="360.0" class="s sig-sub" text-anchor="middle">44.0.62.2:8000</text><line x1="428.0" y1="347.0" x2="482.0" y2="347.0" style="stroke:var(--p1)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p1)"/><line x1="652.0" y1="347.0" x2="688.0" y2="347.0" style="stroke:var(--p1)" stroke-width="1.6" marker-end="url(#tphero_p1)"/><rect x="16" y="162" width="166" height="94" rx="9" style="fill:var(--bg);stroke:var(--rule)" stroke-width="1.2"/><text x="99.0" y="183.0" class="l" text-anchor="middle">Estado Host ThinkPad</text><text x="99.0" y="202.0" class="s" text-anchor="middle"><tspan x="99.0" dy="0">CPU: R7 7730U (AMD-V)</tspan><tspan x="99.0" dy="14">RAM: 16 GB · Disco: 40G free</tspan><tspan x="99.0" dy="14">SSH: lisandro@192.168.1.111</tspan><tspan x="99.0" dy="14">Backups scp -> PC D:/Z:</tspan></text></svg></div></div></div>
+    <div class="signature" style="margin:0"><div class="scroll"><div style="min-width:540px"><svg viewBox="0 0 860 395" role="img" aria-label="Topología objetivo del TP Integrador en tu ThinkPad conectada al Linksys WRT120N: 5 bridges Linux, pfSense con 5 NICs y 5 VMs Linux"><defs><marker id="tphero_ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--ink)"/></marker><marker id="tphero_p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p1)"/></marker><marker id="tphero_p2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p2)"/></marker><marker id="tphero_p3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p3)"/></marker><marker id="tphero_p4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--p4)"/></marker><marker id="tphero_mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--muted)"/></marker><marker id="tphero_good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--good)"/></marker><marker id="tphero_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--bad)"/></marker></defs><rect x="16" y="22" width="166" height="120" rx="10" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.5"/><text x="99.0" y="44.0" class="h sig-main" text-anchor="middle" style="fill:var(--p1)">Linksys WRT120N</text><text x="99.0" y="64.0" class="s sig-sub" text-anchor="middle"><tspan x="99.0" dy="0">GW casa: 192.168.1.1</tspan><tspan x="99.0" dy="16">DHCP: .100 – .149</tspan><tspan x="99.0" dy="16">Repetidor cableado (L2)</tspan><tspan x="99.0" dy="16">Static Routing (bonus)</tspan></text><rect x="216" y="22" width="222" height="354" rx="12" style="fill:var(--surface);stroke:var(--rule)" stroke-width="1.4"/><text x="327.0" y="43.0" class="h" text-anchor="middle">ThinkPad L15 Gen 4 (KVM)</text><rect x="472" y="22" width="190" height="354" rx="12" style="fill:var(--surface);stroke:var(--ink)" stroke-width="1.7"/><text x="567.0" y="43.0" class="h" text-anchor="middle">pfSense (L3 · 5 NICs)</text><rect x="228" y="56" width="198" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.5"/><text x="327.0" y="74.0" class="l sig-main" text-anchor="middle" style="fill:var(--p1)">br-wan (IP host .111)</text><text x="327.0" y="90.0" class="s sig-sub" text-anchor="middle">Switch L2 externo</text><rect x="252" y="108" width="150" height="26" rx="6" style="fill:var(--bg);stroke:var(--rule)" stroke-width="1.2"/><text x="327.0" y="125.0" class="s sig-sub" text-anchor="middle">enp3s0f0 · uplink cable</text><line x1="327.0" y1="107.0" x2="327.0" y2="99.0" style="stroke:var(--p1)" stroke-width="1.5" marker-end="url(#tphero_p1)"/><line x1="183.8" y1="84.9" x2="250.2" y2="120.1" style="stroke:var(--p1)" stroke-width="1.6" marker-end="url(#tphero_p1)"/><rect x="484" y="56" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p1)" stroke-width="1.4"/><text x="567.0" y="74.0" class="l sig-main" text-anchor="middle">vtnet0 · WAN</text><text x="567.0" y="90.0" class="s sig-sub" text-anchor="middle">192.168.1.162 · GW .1</text><line x1="428.0" y1="77.0" x2="482.0" y2="77.0" style="stroke:var(--p1)" stroke-width="1.8" class="sig-flow" marker-end="url(#tphero_p1)"/><rect x="690" y="56" width="154" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.4"/><text x="767.0" y="74.0" class="l sig-main" text-anchor="middle">vm-wan (prueba ext.)</text><text x="767.0" y="90.0" class="s sig-sub" text-anchor="middle">DHCP .100–.149 (br-wan)</text><line x1="428.0" y1="63.0" x2="688.0" y2="63.0" style="stroke:var(--p1)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#tphero_p1)"/><rect x="228" y="146" width="198" height="42" rx="8" style="fill:var(--p4s);stroke:var(--p4)" stroke-width="1.4"/><text x="327.0" y="164.0" class="l sig-main" text-anchor="middle" style="fill:var(--p4)">br-users</text><text x="327.0" y="180.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="146" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p4)" stroke-width="1.4"/><text x="567.0" y="164.0" class="l sig-main" text-anchor="middle">vtnet1 · USUARIOS</text><text x="567.0" y="180.0" class="s sig-sub" text-anchor="middle">192.168.10.1 · Kea</text><rect x="690" y="146" width="154" height="42" rx="8" style="fill:var(--p4s);stroke:var(--p4)" stroke-width="1.4"/><text x="767.0" y="164.0" class="l sig-main" text-anchor="middle">vm-user</text><text x="767.0" y="180.0" class="s sig-sub" text-anchor="middle">DHCP .100–.200</text><line x1="428.0" y1="167.0" x2="482.0" y2="167.0" style="stroke:var(--p4)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p4)"/><line x1="652.0" y1="167.0" x2="688.0" y2="167.0" style="stroke:var(--p4)" stroke-width="1.6" marker-end="url(#tphero_p4)"/><rect x="228" y="206" width="198" height="42" rx="8" style="fill:var(--p3s);stroke:var(--p3)" stroke-width="1.4"/><text x="327.0" y="224.0" class="l sig-main" text-anchor="middle" style="fill:var(--p3)">br-admin</text><text x="327.0" y="240.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="206" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p3)" stroke-width="1.4"/><text x="567.0" y="224.0" class="l sig-main" text-anchor="middle">vtnet2 · ADMIN</text><text x="567.0" y="240.0" class="s sig-sub" text-anchor="middle">192.168.30.1 · GUI/SSH</text><rect x="690" y="206" width="154" height="42" rx="8" style="fill:var(--p3s);stroke:var(--p3)" stroke-width="1.4"/><text x="767.0" y="224.0" class="l sig-main" text-anchor="middle">vm-admin</text><text x="767.0" y="240.0" class="s sig-sub" text-anchor="middle">Fija 192.168.30.10</text><line x1="428.0" y1="227.0" x2="482.0" y2="227.0" style="stroke:var(--p3)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p3)"/><line x1="652.0" y1="227.0" x2="688.0" y2="227.0" style="stroke:var(--p3)" stroke-width="1.6" marker-end="url(#tphero_p3)"/><rect x="228" y="266" width="198" height="42" rx="8" style="fill:var(--p2s);stroke:var(--p2)" stroke-width="1.4"/><text x="327.0" y="284.0" class="l sig-main" text-anchor="middle" style="fill:var(--p2)">br-portfw</text><text x="327.0" y="300.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="266" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p2)" stroke-width="1.4"/><text x="567.0" y="284.0" class="l sig-main" text-anchor="middle">vtnet3 · SERV A</text><text x="567.0" y="300.0" class="s sig-sub" text-anchor="middle">192.168.20.1 · DNAT</text><rect x="690" y="266" width="154" height="42" rx="8" style="fill:var(--p2s);stroke:var(--p2)" stroke-width="1.4"/><text x="767.0" y="284.0" class="l sig-main" text-anchor="middle">vm-portfw</text><text x="767.0" y="300.0" class="s sig-sub" text-anchor="middle">192.168.20.10:8000</text><line x1="428.0" y1="287.0" x2="482.0" y2="287.0" style="stroke:var(--p2)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p2)"/><line x1="652.0" y1="287.0" x2="688.0" y2="287.0" style="stroke:var(--p2)" stroke-width="1.6" marker-end="url(#tphero_p2)"/><rect x="228" y="326" width="198" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.4"/><text x="327.0" y="344.0" class="l sig-main" text-anchor="middle" style="fill:var(--p1)">br-ruteada</text><text x="327.0" y="360.0" class="s sig-sub" text-anchor="middle">L2 puro · sin IP host</text><rect x="484" y="326" width="166" height="42" rx="8" style="fill:var(--bg);stroke:var(--p1)" stroke-width="1.4"/><text x="567.0" y="344.0" class="l sig-main" text-anchor="middle">vtnet4 · SERV B</text><text x="567.0" y="360.0" class="s sig-sub" text-anchor="middle">44.0.62.1 · Sin NAT</text><rect x="690" y="326" width="154" height="42" rx="8" style="fill:var(--p1s);stroke:var(--p1)" stroke-width="1.4"/><text x="767.0" y="344.0" class="l sig-main" text-anchor="middle">vm-ruteada</text><text x="767.0" y="360.0" class="s sig-sub" text-anchor="middle">44.0.62.2:8000</text><line x1="428.0" y1="347.0" x2="482.0" y2="347.0" style="stroke:var(--p1)" stroke-width="1.7" class="sig-flow" marker-end="url(#tphero_p1)"/><line x1="652.0" y1="347.0" x2="688.0" y2="347.0" style="stroke:var(--p1)" stroke-width="1.6" marker-end="url(#tphero_p1)"/><rect x="16" y="162" width="166" height="94" rx="9" style="fill:var(--bg);stroke:var(--rule)" stroke-width="1.2"/><text x="99.0" y="183.0" class="l" text-anchor="middle">Estado Host ThinkPad</text><text x="99.0" y="202.0" class="s" text-anchor="middle"><tspan x="99.0" dy="0">CPU: R7 7730U (AMD-V)</tspan><tspan x="99.0" dy="14">RAM: 16 GB · Disco: 44G free</tspan><tspan x="99.0" dy="14">SSH: lisandro@192.168.1.111</tspan><tspan x="99.0" dy="14">Backups scp -> PC D:/Z:</tspan></text></svg></div></div></div>
     <figcaption style="font-family:var(--sans);font-size:.83rem;color:var(--muted);margin-top:.65rem">Mapa objetivo del TP Integrador en tu red real: Linksys (<code>192.168.1.1</code>) → ThinkPad (<code>192.168.1.111</code>, 5 bridges L2) → pfSense (5 NICs, WAN <code>192.168.1.162</code>) → 5 VMs Linux.</figcaption>
   </figure>
 
@@ -181,13 +181,13 @@ footer.end{max-width:74rem;margin:2rem auto 0;padding:1.5rem clamp(1.1rem,4vw,3r
 </header>
 
 <section class="sec" id="bitacora" aria-labelledby="bit-title">
-  <h2 id="bit-title">1. Bitácora viva: qué quedó verificado y listo hoy</h2>
-  <p>Todo lo relevado y configurado en esta primera sesión queda guardado acá como punto de partida limpio para retomar mañana.</p>
+  <h2 id="bit-title">1. Bitácora viva: registro real para tu informe</h2>
+  <p>Acá queda documentado todo lo relevado, decidido y verificado en tu entorno real hasta hoy (<strong>Fases 0 y 1 completas</strong>), listo para volcar al informe final.</p>
 
   <div class="prog-box">
     <div class="prog-top">
       <span id="tp-prog-txt"><b>0</b> de 0 hitos completados (0%)</span>
-      <button type="button" class="btn" id="tp-reset-btn">Restaurar estado inicial</button>
+      <button type="button" class="btn" id="tp-reset-btn">Restaurar estado verificado</button>
     </div>
     <div class="track" aria-hidden="true"><div class="fill" id="tp-prog-fill"></div></div>
   </div>
@@ -198,28 +198,28 @@ footer.end{max-width:74rem;margin:2rem auto 0;padding:1.5rem clamp(1.1rem,4vw,3r
       <ul>
         <li>Gateway / salida Internet: <code>192.168.1.1/24</code> (Fibertel/Personal).</li>
         <li>Pool DHCP del router: <code>192.168.1.100</code> a <code>.149</code> → rango <code>.150–.254</code> libre para estáticas.</li>
-        <li>Repetidor unido <strong>por cable Ethernet</strong> actuando como bridge transparente (ThinkPad en <code>.111</code>, PC Windows en <code>.100</code>).</li>
+        <li><strong>DHCP Reservation guardada:</strong> <code>lisandro-ThinkPad-L</code> fija en <code>192.168.1.111</code> (MAC <code>F4:A8:0D:9C:A0:A8</code>).</li>
         <li>WAN asignada para pfSense: <code>192.168.1.162/24</code> (mismo sufijo <code>fc=62</code> de tu puesto en la facu).</li>
-        <li>Extra disponible: pestaña <em>Advanced Routing → Static Routing</em> para probar salida real de <code>SERVIDORES B</code>.</li>
+        <li>Extra disponible: <em>Advanced Routing → Static Routing</em> para probar salida real de <code>SERVIDORES B</code>.</li>
       </ul>
     </div>
 
     <div class="bcard ok">
-      <h3>Host KVM (ThinkPad L15 Gen 4)</h3>
+      <h3>Host KVM y 5 Bridges (Fase 1 lista)</h3>
       <ul>
-        <li>CPU <code>AMD Ryzen 7 PRO 7730U</code> con virtualización <code>AMD-V</code> verificada (<code>PASS</code>).</li>
-        <li>KVM, QEMU y <code>libvirtd</code> instalados; <code>lisandro</code> en grupos <code>kvm,libvirt</code> y <code>virsh uri = qemu:///system</code>.</li>
-        <li>NIC cableada <code>enp3s0f0</code> (<code>192.168.1.111</code>) administrada por NetworkManager (Netplan vacío).</li>
-        <li>Espacio optimizado de 32 GB a <strong>40 GB libres</strong> en NVMe desmontando ISO fantasma (5,7 GB) + snaps viejos + <code>apt clean</code> + <code>journalctl</code>.</li>
+        <li>CPU <code>AMD Ryzen 7 PRO 7730U</code> con <code>AMD-V</code> PASS; <code>lisandro</code> en <code>kvm,libvirt</code> y <code>virsh uri = qemu:///system</code>.</li>
+        <li><strong>5 bridges activos y verificados:</strong> <code>br-wan</code> UP con <code>192.168.1.111/24</code> y MAC clonada de <code>enp3s0f0</code> (en <code>forwarding</code>); <code>br-users</code>, <code>br-admin</code>, <code>br-portfw</code> y <code>br-ruteada</code> en L2 puro sin IP.</li>
+        <li>Wi-Fi <code>disabled</code> y <code>"Wired connection 1"</code> con <code>autoconnect=no</code> para evitar conflictos al reiniciar.</li>
+        <li>Espacio libre en NVMe: <strong>44 GB libres</strong> (45% usado) tras limpieza segura y borrado de <code>.iso.gz</code>.</li>
       </ul>
     </div>
 
     <div class="bcard ok">
-      <h3>Acceso SSH, Backups e ISOs nocturnas</h3>
+      <h3>ISOs, Preseed sin HTTP y Backups</h3>
       <ul>
-        <li>Acceso remoto funcionando desde PC de escritorio con llave <code>id_ed25519</code> y <code>ssh-agent</code> activo (<code>ssh lisandro@192.168.1.111</code>).</li>
-        <li>PC de escritorio con <strong>839 GB (D:)</strong> y <strong>992 GB (Z:)</strong> libres para respaldos vía <code>scp</code> (Entregables 7 y 8).</li>
-        <li>Descargas oficiales lanzadas en segundo plano hacia <code>~/tp-infra/isos/</code>: <code>debian-13.8.0-amd64-netinst.iso</code> (con SHA-256) y <code>pfSense-CE-2.7.2-RELEASE-amd64.iso</code>.</li>
+        <li>ISOs oficiales listas en <code>/var/lib/libvirt/images/</code> (permisos <code>664</code>): <code>debian-13.8.0-amd64-netinst.iso</code> (SHA-256 OK) y <code>pfSense-CE-2.7.2-RELEASE-amd64.iso</code>.</li>
+        <li><strong>Decisión técnica (informe):</strong> al tener <code>ufw</code> activo en Ubuntu, se automatiza la plantilla Debian 13 con <code>~/tp-infra/preseed.cfg</code> inyectado vía <code>--initrd-inject</code> (sin levantar servidor HTTP ni abrir puertos en el host).</li>
+        <li>SSH sin contraseña (<code>id_ed25519</code> + <code>ssh-agent</code>) y PC de escritorio con &gt;1,8 TB libres en <code>D:\</code>/<code>Z:\</code> para backups vía <code>scp</code>.</li>
       </ul>
     </div>
   </div>
@@ -269,15 +269,18 @@ footer.end{max-width:74rem;margin:2rem auto 0;padding:1.5rem clamp(1.1rem,4vw,3r
   </div>
 
   <div class="phase">
-    <div class="phase-head"><h3>Fase 1 · Verificar ISOs, apagar Wi-Fi y crear los 5 Linux Bridges</h3><span class="chip p1">Próximo paso en vivo</span></div>
-    <p class="note">Conviene tener la pantalla de la ThinkPad a mano 5 minutos mientras se migra <code>enp3s0f0</code> a <code>br-wan</code> por si cambia brevemente el enlace. (<a href="05-labo-taller-completo.html#paso-05-diagnosticar-nic-networkmanager">Pasos 5 y 6</a>)</p>
-    <pre class="cmd"># 1. Verificar descargas completas de la noche:
-cat ~/tp-infra/isos/download.log | tail -n 20 &amp;&amp; ls -lh ~/tp-infra/isos/
+    <div class="phase-head"><h3>Fase 1 · Mover ISOs, apagar Wi-Fi y crear los 5 Linux Bridges</h3><span class="chip p4">Completada</span></div>
+    <p class="note">Registro exacto de lo ejecutado y validado en tu ThinkPad. (<a href="05-labo-taller-completo.html#paso-05-diagnosticar-nic-networkmanager">Pasos 5 y 6</a>)</p>
+    <pre class="cmd"># 1. Mover ISOs a /var/lib/libvirt/images/ (necesario porque /home/lisandro tiene permisos 750):
+sudo mv ~/tp-infra/isos/debian-13.8.0-amd64-netinst.iso /var/lib/libvirt/images/
+sudo mv ~/tp-infra/isos/pfSense-CE-2.7.2-RELEASE-amd64.iso /var/lib/libvirt/images/
+rm -f ~/tp-infra/isos/pfSense-CE-2.7.2-RELEASE-amd64.iso.gz
 
-# 2. Apagar Wi-Fi para no duplicar ruta a 192.168.1.0/24:
+# 2. Apagar Wi-Fi y evitar que "Wired connection 1" compita tras reiniciar:
 nmcli radio wifi off
+nmcli con modify "Wired connection 1" connection.autoconnect no
 
-# 3. Migrar enp3s0f0 -&gt; br-wan (con MAC clonada para conservar 192.168.1.111) + 4 bridges L2 sin IP:
+# 3. Migrar enp3s0f0 -&gt; br-wan (MAC clonada F4:A8:0D:9C:A0:A8) + 4 bridges L2 sin IP:
 NIC="enp3s0f0"
 NIC_MAC="$(cat /sys/class/net/$NIC/address)"
 nmcli con add type bridge ifname br-wan con-name perfil-br-wan ethernet.cloned-mac-address "$NIC_MAC" bridge.stp no
@@ -290,23 +293,88 @@ for br in br-users br-admin br-portfw br-ruteada; do
 done
 ip -br a &amp;&amp; bridge link</pre>
     <div class="task-list">
-      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f1-isos"><span>Confirmar <code>debian-13.8.0-amd64-netinst.iso</code> (SHA-256 OK) y <code>pfSense-CE-2.7.2-RELEASE-amd64.iso</code> listas.</span></label>
-      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f1-br"><span>Wi-Fi apagado, <code>br-wan</code> con <code>192.168.1.111</code> vía <code>enp3s0f0</code> y los 4 bridges internos <code>sin IP</code>.</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f1-isos"><span>ISOs movidas a <code>/var/lib/libvirt/images/</code> (permisos <code>664</code>) y <code>.iso.gz</code> borrado (44 GB libres).</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f1-br"><span>Wi-Fi <code>disabled</code>, <code>autoconnect=no</code> en perfil viejo, <code>br-wan</code> en <code>.111</code> y 4 bridges internos <code>sin IP</code>.</span></label>
     </div>
   </div>
 
   <div class="phase">
-    <div class="phase-head"><h3>Fase 2 · Plantilla Debian 13 + clonado de las 5 VMs Linux</h3><span class="chip p2">Ahorra ~60% de tiempo</span></div>
-    <p class="note">Instalá una sola VM plantilla sobre <code>virbr0</code> con disco liviano (<code>5 GiB</code> qcow2), saneá <code>/etc/machine-id</code> y cloná 5 veces antes de pasar cada clon a su bridge definitivo. Recordá que <code>virbr0</code> NO se usa en la topología final del TP. (<a href="05-labo-taller-completo.html#paso-03-qcow2-snapshots-clonado-xml">Pasos 2–4</a>)</p>
+    <div class="phase-head"><h3>Fase 2 · Plantilla Debian 13 con Preseed (--initrd-inject) + clonado de 5 VMs</h3><span class="chip p1">Próximo paso en vivo</span></div>
+    <p class="note"><strong>Para el informe:</strong> como <code>ufw</code> está <code>active</code> en Ubuntu, inyectamos <code>~/tp-infra/preseed.cfg</code> directamente en el <code>initrd</code> (<code>--initrd-inject</code> + <code>file=/preseed.cfg</code>) en lugar de abrir un servidor HTTP en el host. Se usa <code>default</code> (<code>virbr0</code>) <em>solo</em> para bajar paquetes al crear la plantilla y luego se desconecta de todas las VMs finales (cumpliendo la Sección 5 del TP). Pasamos <code>--connect qemu:///system</code> (evita caer en <code>session</code>) y <code>--machine q35 --osinfo debian13</code> (evita CD-ROM IDE heredado que Debian 13 no monta). (<a href="05-labo-taller-completo.html#paso-03-qcow2-snapshots-clonado-xml">Pasos 3 y 4</a>)</p>
+    <pre class="cmd"># 2A. Verificar preseed.cfg ya creado en ~/tp-infra/preseed.cfg y lanzar instalación desatendida:
+cat ~/tp-infra/preseed.cfg | head -n 20
+
+virt-install   --connect qemu:///system   --name debian-base   --memory 1024   --vcpus 1   --cpu host-model   --machine q35   --disk path=/var/lib/libvirt/images/debian-base.qcow2,size=6,format=qcow2,bus=virtio   --location /var/lib/libvirt/images/debian-13.8.0-amd64-netinst.iso   --initrd-inject /home/lisandro/tp-infra/preseed.cfg   --network network=default,model=virtio   --osinfo debian13   --boot uefi   --graphics spice   --console pty,target_type=serial   --noautoconsole   --extra-args="auto=true priority=critical file=/preseed.cfg interface=auto locale=en_US.UTF-8 keymap=latam --- console=ttyS0,115200n8"
+
+# Seguir la instalación por consola serial (Ctrl+] para salir sin apagar la VM):
+virsh -c qemu:///system console debian-base</pre>
+    <pre class="cmd"># 2B. Cuando termine y reinicie (login alumno / alumno), verificar IP y sanear identidad antes de clonar:
+virsh domifaddr debian-base --source agent
+
+# Dentro de debian-base (por virsh console debian-base o ssh alumno@&lt;IP_192.168.122.x&gt;):
+sudo truncate -s 0 /etc/machine-id
+sudo rm -f /etc/ssh/ssh_host_*
+sudo poweroff</pre>
+    <pre class="cmd"># 2C. En la ThinkPad: clonar las 5 VMs, desconectar default (virbr0) y enchufar cada una a su bridge definitivo:
+declare -A MAP=(
+  [vm-user]=br-users
+  [vm-admin]=br-admin
+  [vm-portfw]=br-portfw
+  [vm-ruteada]=br-ruteada
+  [vm-wan]=br-wan
+)
+for vm in vm-user vm-admin vm-portfw vm-ruteada vm-wan; do
+  br="${MAP[$vm]}"
+  virt-clone --connect qemu:///system --original debian-base --name "$vm" --file "/var/lib/libvirt/images/${vm}.qcow2"
+  virt-xml --connect qemu:///system "$vm" --edit --network type=bridge,source="$br",model=virtio
+done
+
+# Dar 2048 MB de RAM a vm-admin (para abrir WebGUI de pfSense con navegador liviano):
+virt-xml --connect qemu:///system vm-admin --edit --memory 2048,maxmemory=2048
+
+# Verificar que NINGUNA VM final quedó apuntando a default/virbr0:
+for vm in vm-user vm-admin vm-portfw vm-ruteada vm-wan; do
+  echo "=== $vm ==="; virsh domiflist "$vm"
+done
+
+# Nota al primer arranque de cada clon: cambiar hostname y regenerar claves SSH borradas:
+#   sudo hostnamectl set-hostname &lt;nombre-vm&gt;
+#   sudo dpkg-reconfigure -f noninteractive openssh-server &amp;&amp; sudo systemctl restart ssh
+# Solo en vm-admin (cuando ya tenga Internet tras configurar pfSense, o antes temporalmente):
+#   sudo apt update &amp;&amp; sudo apt install -y xfce4 lightdm firefox-esr</pre>
     <div class="task-list">
-      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f2-tmpl"><span>Crear VM base Debian 13 (con <code>qemu-guest-agent</code>, <code>openssh-server</code>, <code>python3</code>, <code>curl</code>, <code>iproute2</code>) y sanear <code>/etc/machine-id</code>.</span></label>
-      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f2-clones"><span>Clonar <code>vm-user</code> (→<code>br-users</code>), <code>vm-admin</code> (→<code>br-admin</code>, con entorno/Firefox o X11 para WebGUI), <code>vm-portfw</code> (→<code>br-portfw</code>), <code>vm-ruteada</code> (→<code>br-ruteada</code>) y <code>vm-wan</code> (→<code>br-wan</code>).</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f2-tmpl"><span>Instalar <code>debian-base</code> desatendida con <code>~/tp-infra/preseed.cfg</code> (<code>--initrd-inject</code>), validar <code>domifaddr</code> y sanear <code>/etc/machine-id</code> + <code>ssh_host_*</code>.</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f2-clones"><span>Clonar <code>vm-user</code>, <code>vm-admin</code> (2 GB RAM), <code>vm-portfw</code>, <code>vm-ruteada</code> y <code>vm-wan</code> desde <code>debian-base</code>.</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f2-bridges"><span>Confirmar con <code>virsh domiflist</code> que cada una de las 5 VMs apunta a su bridge L2 y ninguna usa <code>virbr0</code>.</span></label>
     </div>
   </div>
 
   <div class="phase">
     <div class="phase-head"><h3>Fase 3 · Desplegar pfSense con 5 NICs y bootstrap WebGUI</h3><span class="chip p3">Frontera L3</span></div>
-    <p class="note">Enchufá las 5 interfaces VirtIO en orden exacto (<code>br-wan</code>, <code>br-users</code>, <code>br-admin</code>, <code>br-portfw</code>, <code>br-ruteada</code>) y validá cada <code>vtnetX</code> comparando su dirección MAC con <code>virsh domiflist pfsense</code>. (<a href="05-labo-taller-completo.html#paso-07-desplegar-pfsense-y-vms-zona">Pasos 7 y 8</a>)</p>
+    <p class="note">Enchufá las 5 interfaces VirtIO en orden exacto (<code>br-wan</code>, <code>br-users</code>, <code>br-admin</code>, <code>br-portfw</code>, <code>br-ruteada</code>) y validá cada <code>vtnetX</code> comparando su dirección MAC con <code>virsh -c qemu:///system domiflist pfsense</code>. Usamos BIOS tradicional (no UEFI) para pfSense CE 2.7.2 porque su instalador FreeBSD arranca limpio con <code>--cdrom</code>. (<a href="05-labo-taller-completo.html#paso-07-desplegar-pfsense-y-vms-zona">Pasos 7 y 8</a>)</p>
+    <pre class="cmd"># 3A. Crear la VM pfSense con las 5 NICs VirtIO en orden exacto:
+virt-install   --connect qemu:///system   --name pfsense   --memory 1536   --vcpus 2   --cpu host-model   --disk path=/var/lib/libvirt/images/pfsense.qcow2,size=8,format=qcow2,bus=virtio   --cdrom /var/lib/libvirt/images/pfSense-CE-2.7.2-RELEASE-amd64.iso   --osinfo freebsd14.0   --network bridge=br-wan,model=virtio   --network bridge=br-users,model=virtio   --network bridge=br-admin,model=virtio   --network bridge=br-portfw,model=virtio   --network bridge=br-ruteada,model=virtio   --graphics spice   --noautoconsole
+
+# 3B. Abrir virt-manager en la ThinkPad -&gt; consola de pfsense:
+#   - Instalar en vda (Auto ZFS o Auto UFS), reiniciar (quitar CD virtual si vuelve a bootear ISO)
+#   - Validar MACs en la ThinkPad antes de asignar interfaces:
+virsh -c qemu:///system domiflist pfsense
+bridge link
+
+# 3C. En consola FreeBSD de pfSense (opción 1 = Assign Interfaces, opción 2 = Set interface IP):
+#   - WAN = vtnet0, LAN = vtnet1 (por ahora LAN = 192.168.10.1/24 para bootstrap)
+#   - Habilitar acceso temporal a WebGUI desde el host ThinkPad (runtime, NO persistente):
+nmcli device modify br-users ipv4.method manual ipv4.addresses 192.168.10.2/24
+ping -c 2 192.168.10.1
+# Abrir en el navegador de la ThinkPad: https://192.168.10.1 (admin / pfsense)
+
+# 3D. En WebGUI -&gt; Interfaces &gt; Assignments (Save + Apply Changes en cada interfaz):
+#   - WAN  (vtnet0): Static IPv4 192.168.1.162/24 | Upstream GW: 192.168.1.1 | Block private networks: DESTILDADO!
+#   - LAN  (vtnet1): Renombrar a USUARIOS       | Static 192.168.10.1/24 | Upstream GW: None | IPv6: None
+#   - OPT1 (vtnet2): Enable -&gt; ADMINISTRACION   | Static 192.168.30.1/24 | Upstream GW: None | IPv6: None
+#   - OPT2 (vtnet3): Enable -&gt; SERVIDORES_A     | Static 192.168.20.1/24 | Upstream GW: None | IPv6: None
+#   - OPT3 (vtnet4): Enable -&gt; SERVIDORES_B     | Static 44.0.62.1/24    | Upstream GW: None | IPv6: None
+# Validar desde Diagnostics &gt; Ping (Source: WAN) hacia 192.168.1.1</pre>
     <div class="task-list">
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f3-pfs"><span>Instalar pfSense CE 2.7.2 y mapear por MAC: <code>vtnet0=WAN</code>, <code>vtnet1=USUARIOS</code>, <code>vtnet2=ADMINISTRACION</code>, <code>vtnet3=SERVIDORES_A</code>, <code>vtnet4=SERVIDORES_B</code>.</span></label>
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f3-ifaces"><span>Fijar WAN <code>192.168.1.162/24</code> (Upstream GW <code>192.168.1.1</code>, <em>Block private networks</em> <strong>OFF</strong>) y las 4 internas con Upstream GW en <code>None</code>.</span></label>
@@ -315,15 +383,101 @@ ip -br a &amp;&amp; bridge link</pre>
 
   <div class="phase">
     <div class="phase-head"><h3>Fase 4 · Servicios de red en VMs + limpieza del host</h3><span class="chip p4">Capa 3/7 limpia</span></div>
+    <p class="note">Activá Kea DHCP solo en <code>USUARIOS</code>, fijá IPs estáticas en Debian 13 (interfaz <code>enp1s0</code>) para <code>vm-admin</code>, <code>vm-portfw</code> y <code>vm-ruteada</code>, y quitá la IP temporal del host. (<a href="05-labo-taller-completo.html#paso-09-dhcp-kea-lan-e-ips-dmz">Paso 9</a>)</p>
+    <pre class="cmd"># 4A. En pfSense WebGUI:
+#   - System &gt; Advanced &gt; Networking -&gt; Server Backend: Kea DHCP -&gt; Save
+#   - Services &gt; DHCP Server &gt; USUARIOS -&gt; Enable | Range: 192.168.10.100 a 192.168.10.200 | DNS: 192.168.10.1
+#   - Services &gt; DHCPv6 Server -&gt; deshabilitado
+
+# 4B. Encender las 5 VMs desde la ThinkPad y entrar por consola serial (virsh -c qemu:///system console &lt;vm&gt;):
+for vm in vm-user vm-admin vm-portfw vm-ruteada vm-wan; do
+  virsh -c qemu:///system start "$vm"
+done
+
+# En vm-user (debe tomar 192.168.10.100 por Kea DHCP):
+sudo hostnamectl set-hostname vm-user
+sudo dpkg-reconfigure -f noninteractive openssh-server &amp;&amp; sudo systemctl restart ssh
+ip -br a &amp;&amp; ip route &amp;&amp; cat /etc/resolv.conf
+
+# En vm-wan (toma IP DHCP del Linksys 192.168.1.100-149 sobre br-wan):
+sudo hostnamectl set-hostname vm-wan
+sudo dpkg-reconfigure -f noninteractive openssh-server &amp;&amp; sudo systemctl restart ssh
+ip -br a &amp;&amp; ip route
+
+# 4C. IP estática en Debian 13 (revisar nombre exacto con ip -br l; suele ser enp1s0):
+# --- En vm-admin (192.168.30.10/24, GW 192.168.30.1): ---
+sudo tee /etc/network/interfaces &gt;/dev/null &lt;&lt;'EOF'
+source /etc/network/interfaces.d/*
+auto lo
+iface lo inet loopback
+auto enp1s0
+iface enp1s0 inet static
+    address 192.168.30.10/24
+    gateway 192.168.30.1
+EOF
+echo "nameserver 192.168.30.1" | sudo tee /etc/resolv.conf
+sudo hostnamectl set-hostname vm-admin
+sudo dpkg-reconfigure -f noninteractive openssh-server
+sudo systemctl restart networking ssh &amp;&amp; ping -c 2 192.168.30.1
+
+# --- En vm-portfw (192.168.20.10/24, GW 192.168.20.1) + HTTP :8000: ---
+# Igual que arriba cambiando address 192.168.20.10/24, gateway 192.168.20.1, nameserver 192.168.20.1
+sudo mkdir -p /var/www/lab &amp;&amp; echo "&lt;h1&gt;Servidor SERVIDORES A (vm-portfw 192.168.20.10)&lt;/h1&gt;" | sudo tee /var/www/lab/index.html
+nohup python3 -m http.server 8000 --directory /var/www/lab &gt;/tmp/http8000.log 2&gt;&amp;1 &lt;/dev/null &amp;
+
+# --- En vm-ruteada (44.0.62.2/24, GW 44.0.62.1) + HTTP :8000: ---
+# Igual que arriba cambiando address 44.0.62.2/24, gateway 44.0.62.1, nameserver 44.0.62.1
+sudo mkdir -p /var/www/lab &amp;&amp; echo "&lt;h1&gt;Servidor SERVIDORES B (vm-ruteada 44.0.62.2)&lt;/h1&gt;" | sudo tee /var/www/lab/index.html
+nohup python3 -m http.server 8000 --directory /var/www/lab &gt;/tmp/http8000.log 2&gt;&amp;1 &lt;/dev/null &amp;
+
+# 4D. Retirar la IP temporal del host ThinkPad (vuelve a L2 pura en internas):
+nmcli device reapply br-users
+ip -br a show br-users   # Debe quedar sin IPv4!</pre>
     <div class="task-list">
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f4-dhcp"><span>Activar <strong>Kea DHCP</strong> (<code>192.168.10.100–200</code>) y DNS Resolver en <code>USUARIOS</code>; comprobar que <code>vm-user</code> toma <code>.100</code>. (<a href="05-labo-taller-completo.html#paso-09-dhcp-kea-lan-e-ips-dmz">Paso 9</a>)</span></label>
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f4-static"><span>Configurar IPs estáticas en Debian 13 (<code>enp1s0</code>): <code>vm-admin</code> (<code>192.168.30.10</code>), <code>vm-portfw</code> (<code>192.168.20.10</code> + HTTP `:8000` + SSH) y <code>vm-ruteada</code> (<code>44.0.62.2</code> + HTTP `:8000` + SSH).</span></label>
-      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f4-clean"><span>Retirar IP temporal de bootstrap del host con <code>nmcli device reapply br-users</code> / <code>br-admin</code> para que ThinkPad vuelva a L2 pura en internas.</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f4-clean"><span>Retirar IP temporal de bootstrap del host con <code>nmcli device reapply br-users</code> para que ThinkPad vuelva a L2 pura en internas.</span></label>
     </div>
   </div>
 
   <div class="phase">
     <div class="phase-head"><h3>Fase 5 · Reglas top-down, Manual Outbound NAT y Port Forward</h3><span class="chip p1">Política mínima</span></div>
+    <p class="note">Recordá el principio <em>ingress</em> (cada regla se carga en la interfaz por donde <strong>entra</strong> el tráfico) y el orden top-down: todo <code>BLOCK</code> va <strong>arriba</strong> de cualquier <code>PASS</code> amplio. (<a href="05-labo-taller-completo.html#paso-10-reglas-firewall-y-aislamiento">Pasos 10 y 11</a>)</p>
+    <pre class="cmd"># 5A. Firewall &gt; Rules (recordar Save + Apply Changes en cada pestaña):
+#   - USUARIOS (vtnet1):
+#       #1 BLOCK any  Source: USUARIOS net  -&gt; Dest: ADMINISTRACION net  (Log: ON)
+#       #2 PASS  any  Source: USUARIOS net  -&gt; Dest: any                 (salida a Internet)
+#   - ADMINISTRACION (vtnet2):
+#       #1 PASS  TCP  Source: ADMINISTRACION net -&gt; Dest: This Firewall  Port: 443,80 (WebGUI)
+#       #2 PASS  TCP  Source: ADMINISTRACION net -&gt; Dest: SERVIDORES_A net Port: 22   (SSH)
+#       #3 PASS  TCP  Source: ADMINISTRACION net -&gt; Dest: SERVIDORES_B net Port: 22   (SSH)
+#       #4 PASS  any  Source: ADMINISTRACION net -&gt; Dest: any                         (updates/diag)
+#   - SERVIDORES_A (vtnet3):
+#       #1 BLOCK any  Source: SERVIDORES_A net -&gt; Dest: USUARIOS net       (Log: ON)
+#       #2 BLOCK any  Source: SERVIDORES_A net -&gt; Dest: ADMINISTRACION net (Log: ON)
+#       #3 BLOCK any  Source: SERVIDORES_A net -&gt; Dest: SERVIDORES_B net   (Log: ON, mínimo privilegio)
+#       #4 PASS  any  Source: SERVIDORES_A net -&gt; Dest: any                (permitido inicialmente)
+#   - SERVIDORES_B (vtnet4):
+#       #1 BLOCK any  Source: SERVIDORES_B net -&gt; Dest: USUARIOS net       (Log: ON)
+#       #2 BLOCK any  Source: SERVIDORES_B net -&gt; Dest: ADMINISTRACION net (Log: ON)
+#       #3 BLOCK any  Source: SERVIDORES_B net -&gt; Dest: SERVIDORES_A net   (Log: ON, mínimo privilegio)
+#       #4 PASS  any  Source: SERVIDORES_B net -&gt; Dest: any                (salida externa sin NAT)
+
+# 5B. Firewall &gt; NAT &gt; Outbound -&gt; seleccionar "Manual Outbound NAT rule generation" -&gt; Save + Apply:
+#   - Dejar mappings en WAN (Translation: WAN address) SOLO para:
+#       192.168.10.0/24 (USUARIOS), 192.168.30.0/24 (ADMINISTRACION), 192.168.20.0/24 (SERVIDORES_A)
+#   - ELIMINAR TODA regla (incluyendo ISAKMP :500) con Source 44.0.62.0/24! -&gt; Apply Changes
+
+# 5C. Publicación de servicios en WAN:
+#   - SERVIDORES_A (DNAT): Firewall &gt; NAT &gt; Port Forward -&gt; Add:
+#       Interface: WAN | Proto: TCP | Dest: WAN address | Port: 8000
+#       Redirect target IP: 192.168.20.10 | Redirect target port: 8000
+#       Filter rule association: Add associated filter rule -&gt; Save + Apply
+#   - SERVIDORES_B (Routing puro): Firewall &gt; Rules &gt; WAN -&gt; Add:
+#       PASS TCP | Source: any | Dest: 44.0.62.2 | Port: 8000 -&gt; Save + Apply
+
+# 5D. Instalar navegador liviano solo en vm-admin (ahora ya tiene Internet vía pfSense):
+#   Dentro de vm-admin: sudo apt update &amp;&amp; sudo apt install -y xfce4 lightdm firefox-esr &amp;&amp; sudo reboot</pre>
     <div class="task-list">
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f5-fw"><span>Aplicar reglas top-down en las 5 pestañas: bloquear <code>USUARIOS → ADMIN</code>, aislar ambas DMZ hacia <code>USUARIOS</code> y <code>ADMIN</code>, habilitar SSH/GUI desde <code>ADMIN</code>. (<a href="05-labo-taller-completo.html#paso-10-reglas-firewall-y-aislamiento">Paso 10</a>)</span></label>
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f5-nat"><span>Activar <strong>Manual Outbound NAT</strong> solo para <code>USUARIOS</code>, <code>ADMIN</code> y <code>SERVIDORES A</code>; eliminar toda regla para <code>44.0.62.0/24</code>; crear Port Forward <code>.1.162:8000 → .20.10:8000</code> + regla <code>WAN → 44.0.62.2:8000</code>. (<a href="05-labo-taller-completo.html#paso-11-outbound-nat-y-publicacion-dmz">Paso 11</a>)</span></label>
@@ -332,14 +486,59 @@ ip -br a &amp;&amp; bridge link</pre>
 
   <div class="phase">
     <div class="phase-head"><h3>Fase 6 · Pruebas de aceptación (10) + verificación en Linksys</h3><span class="chip p2">Evidencias</span></div>
+    <p class="note">Guardá la salida de cada prueba + capturas de <code>Status &gt; System Logs &gt; Firewall</code> y <code>Diagnostics &gt; Packet Capture</code> para el Entregable 6.</p>
+    <pre class="cmd"># Pruebas 1 y 2 (en vm-user):
+ping -c 2 8.8.8.8 &amp;&amp; curl -I https://deb.debian.org           # 1. Internet OK (SNAT)
+ping -c 2 192.168.30.10; nc -zv -w 2 192.168.30.10 22          # 2. Hacia ADMIN debe FALLAR
+
+# Pruebas 3 y 4 (en vm-admin):
+curl -kI https://192.168.30.1                                  # 3. GUI pfSense OK (y probar en Firefox)
+ssh alumno@192.168.20.10 "hostname" &amp;&amp; ssh alumno@44.0.62.2 "hostname"  # 4. SSH a Serv A y B OK
+
+# Prueba 5 (en vm-portfw):
+ping -c 2 8.8.8.8                                              # 5. Internet inicial OK (SNAT)
+ping -c 2 192.168.10.100; ping -c 2 192.168.30.10              # Negativa: debe FALLAR
+
+# Pruebas 6, 7 y 8 (en vm-wan):
+sudo ip route add 44.0.62.0/24 via 192.168.1.162
+curl -v http://192.168.1.162:8000                              # 6. Port Forward -&gt; vm-portfw OK
+curl -v http://44.0.62.2:8000                                  # 7. Routing puro -&gt; vm-ruteada OK
+ping -c 2 192.168.10.100; ping -c 2 192.168.30.10              # 8. Directo a USR/ADM debe FALLAR
+
+# Pruebas 9 y 10 (en vm-ruteada + Diagnostics &gt; Packet Capture en WAN de pfSense):
+ping -c 2 &lt;IP_DE_VM_WAN&gt;                                       # 9. Sale SIN NAT (Packet Capture ve src=44.0.62.2)
+ping -c 2 192.168.10.100; ping -c 2 192.168.30.10              # 10. Hacia USR/ADM debe FALLAR
+
+# Bonus casa en Linksys (http://192.168.1.1 -&gt; Setup &gt; Advanced Routing &gt; Static Routing):
+#   Route Name: DMZ_RUTEADA | Dest: 44.0.62.0 | Mask: 255.255.255.0 | GW: 192.168.1.162 | Interface: LAN &amp; Wireless
+#   Con eso cargado, probar desde vm-ruteada: ping -c 2 8.8.8.8 (sale sin NAT en pfSense y vuelve!)</pre>
     <div class="task-list">
-      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f6-tests"><span>Ejecutar las 10 pruebas del simulador de arriba (incluyendo <em>Packet Capture</em> en WAN para <code>vm-ruteada</code> sin NAT y ruta en <code>vm-wan</code>).</span></label>
+      <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f6-tests"><span>Ejecutar las 10 pruebas de arriba y guardar evidencias + <em>Packet Capture</em> en WAN para <code>vm-ruteada</code> sin NAT.</span></label>
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f6-linksys"><span>Probar además el bonus en Linksys (<code>Static Routing</code> <code>44.0.62.0/24 → 192.168.1.162</code>) para validar retorno real desde Internet sin NAT.</span></label>
     </div>
   </div>
 
   <div class="phase">
     <div class="phase-head"><h3>Fase 7 · Backups en D:/Z:, Entregable 8 y ensayo de defensa</h3><span class="chip p3">Cierre</span></div>
+    <p class="note">Dejá respaldos completos fuera de la ThinkPad y ensayá antes de la defensa los dos cambios anunciados en el PDF (WebGUI exclusiva desde <code>ADMIN</code> y cortar Internet a <code>SERVIDORES A</code>).</p>
+    <pre class="cmd"># 7A. En la ThinkPad: volcar definiciones XML de las 6 VMs + perfiles nmcli:
+mkdir -p ~/tp-infra/backup/xml
+for vm in pfsense vm-user vm-admin vm-portfw vm-ruteada vm-wan; do
+  virsh -c qemu:///system dumpxml "$vm" &gt; ~/tp-infra/backup/xml/${vm}.xml
+done
+nmcli -f all con show perfil-br-wan perfil-br-users perfil-br-admin perfil-br-portfw perfil-br-ruteada &gt; ~/tp-infra/backup/bridges_nmcli.txt
+# Copiar el config.xml descargado de pfSense (Diagnostics &gt; Backup &amp; Restore) a ~/tp-infra/backup/
+
+# 7B. Desde PowerShell de tu PC de escritorio (copiar backup completo a D:\TP-Infra-Backup):
+mkdir D:\TP-Infra-Backup -Force
+scp -r lisandro@192.168.1.111:~/tp-infra/backup D:\TP-Infra-Backup\
+# Opcional: con pfsense apagado, copiar también /var/lib/libvirt/images/pfsense.qcow2
+
+# 7C. Ensayo de defensa (WebGUI exclusiva desde ADMIN):
+#   1) Confirmar que desde vm-admin (192.168.30.10) abrís https://192.168.30.1
+#   2) System &gt; Advanced &gt; Admin Access -&gt; tildar "Disable webConfigurator anti-lockout rule" -&gt; Save
+#   3) En Firewall &gt; Rules &gt; USUARIOS agregar arriba: BLOCK TCP USUARIOS net -&gt; This Firewall :443,80,22
+#   4) Probar desde vm-user que https://192.168.10.1 ahora queda bloqueada y desde vm-admin sigue OK!</pre>
     <div class="task-list">
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f7-scp"><span>Exportar <code>config.xml</code> de pfSense, hacer <code>virsh dumpxml</code> de las 6 VMs y copiar backup completo vía <code>scp</code> hacia <code>D:\</code> / <code>Z:\</code> de la PC de escritorio.</span></label>
       <label class="task-row"><input type="checkbox" class="tp-task" data-tid="f7-rec"><span>Ensayar recuperación ante pérdida de pfSense (clon/reinstalación limpia + restore <code>config.xml</code>) y practicar en vivo cerrar WebGUI solo a <code>ADMIN</code> y cortar Internet a <code>SERVIDORES A</code>.</span></label>
@@ -419,7 +618,8 @@ ip -br a &amp;&amp; bridge link</pre>
     var boxes=[].slice.call(document.querySelectorAll('input.tp-task[data-tid]'));
     var bar=document.getElementById('tp-prog-fill'), txt=document.getElementById('tp-prog-txt'), resetBtn=document.getElementById('tp-reset-btn');
     var DEFAULTS={
-      'f0-net':true,'f0-ssh':true,'f0-kvm':true,'f0-space':true
+      'f0-net':true,'f0-ssh':true,'f0-kvm':true,'f0-space':true,
+      'f1-isos':true,'f1-br':true
     };
     function load(){
       try{
@@ -451,7 +651,7 @@ ip -br a &amp;&amp; bridge link</pre>
     });
     if(resetBtn){
       resetBtn.addEventListener('click',function(){
-        if(!confirm('¿Querés volver el checklist del TP al estado inicial de hoy (Fase 0 hecha)?')) return;
+        if(!confirm('¿Querés volver el checklist del TP al estado verificado (Fases 0 y 1 completas)?')) return;
         st=Object.assign({},DEFAULTS);
         save(); paint();
       });
